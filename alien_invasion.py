@@ -237,6 +237,7 @@ class AlienInvasion:
             self.bullets, self.aliens, True, True)
 
         if collisions:
+            self.explosion_sound.play()
             for aliens in collisions.values():
                 self.stats.score += self.settings.alien_points * len(aliens)
             self.sb.prep_score()
