@@ -40,8 +40,16 @@ class AlienInvasion:
             / "BulletSound.wav"
         )
         self.bullet_sound = pygame.mixer.Sound(str(sound_path))
-
         self.bullet_sound.set_volume(1.0)
+
+        explosion_path = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Explosion.wav"
+        )
+
+        self.explosion_sound = pygame.mixer.sound(str(explosion_path))
+        self.explosion_sound.set_volume(1.0)
 
         self.settings = Settings()
 
