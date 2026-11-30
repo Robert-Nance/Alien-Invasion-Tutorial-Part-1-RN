@@ -48,7 +48,7 @@ class AlienInvasion:
             / "Explosion.wav"
         )
 
-        self.explosion_sound = pygame.mixer.sound(str(explosion_path))
+        self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
         self.explosion_sound.set_volume(1.0)
 
         self.settings = Settings()
