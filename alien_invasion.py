@@ -102,14 +102,11 @@ class AlienInvasion:
         alien_height = sample_alien.rect.height
         screen_width = self.screen.get_rect().width
 
-        # Select formation based on level.
-        formation_number = (self.stats.level - 1) % 3
-
-        if formation_number == 0:
+        if self.stats.level == 1:
             positions = create_wedge(
                 screen_width, alien_width, alien_height
             )
-        elif formation_number == 1:
+        elif self.stats.level == 2:
             positions = create_circle(
                 screen_width, alien_width, alien_height
             )
