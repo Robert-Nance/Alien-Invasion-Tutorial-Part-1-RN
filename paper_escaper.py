@@ -27,7 +27,7 @@ from formation import (
 )
 
 
-class AlienInvasion:
+class PaperEscaper:
     """Overall class to manage game assets and behavior."""
 
     def __init__(self):
@@ -341,5 +341,5 @@ class AlienInvasion:
 
 
 if __name__ == "__main__":
-    ai = AlienInvasion()
+    ai = PaperEscaper()
     ai.run_game()
