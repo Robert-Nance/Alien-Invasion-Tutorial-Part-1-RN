@@ -20,6 +20,12 @@ from alien import Alien
 
 from pathlib import Path
 
+from formation import (
+    create_wedge,
+    create_circle,
+    create_diamond
+)
+
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior."""
@@ -87,19 +93,34 @@ class AlienInvasion:
         self.play_button = Button(self, "Play")
 
     def _create_fleet(self):
-        """Create a fleet of aliens."""
-        # Create an alien.
-        alien = Alien(self)
-        alien_width, alien_height = alien.rect.size
+        """Create an alien fleet using the current level's formation."""
 
-        current_x, current_y = alien_width, alien_height
-        while current_y < (self.settings.screen_height - 3 * alien_height):
-            while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y)
-                current_x += 2 * alien_width
-            
-            current_x = alien_width
-            current_y += 2 * alien_height
+        # Create a temporary alien to determine its dimensions.
+        sample_alien = Alien(self)
+
+        alien_width = sample_alien.rect.width
+        alien_height = sample_alien.rect.height
+        screen_width = self.screen.get_rect().width
+
+        # Select formation based on level.
+        formation_number = (self.stats.level - 1) % 3
+
+        if formation_number == 0:
+            positions = create_wedge(
+                screen_width, alien_width, alien_height
+            )
+        elif formation_number == 1:
+            positions = create_circle(
+                screen_width, alien_width, alien_height
+            )
+        else:
+            positions = create_diamond(
+                screen_width, alien_width, alien_height
+            )
+
+        # Create an alien at every generated position.
+        for x, y in positions:
+            self._create_alien(x, y)
 
     def _create_alien(self, x_position, y_position):
         """Create an alien and place it in the fleet."""
