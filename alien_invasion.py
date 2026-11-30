@@ -110,7 +110,7 @@ class AlienInvasion:
             positions = create_circle(
                 screen_width, alien_width, alien_height
             )
-        else:
+        elif self.stats.level == 3:
             positions = create_diamond(
                 screen_width, alien_width, alien_height
             )
@@ -237,12 +237,16 @@ class AlienInvasion:
         if not self.aliens:
             # Destroy existing bullets and create a new fleet.
             self.bullets.empty()
-            self._create_fleet()
-            self.settings.increase_speed()
 
-            # Increase level.
-            self.stats.level += 1
-            self.sb.prep_level()
+            if self.stats.level < 3:
+                self.settings.increase_speed()
+                self.stats.level += 1
+                self.sb.prep_level()
+                self._create_fleet()
+
+            else:
+                self.game_active = False
+                pygame.mouse.set_visible(True)
 
 
         # Check for bullet-alien collisions.
