@@ -20,3 +20,23 @@ def create_wedge(screen_width, alien_width, alien_height):
             positions.append((x, y))
 
     return positions
+
+def create_circle(screen_width, alien_width, alien_height):
+    """Return a circular formation."""
+    positions = []
+
+    number_of_aliens = 12
+    center_x = screen_width // 2
+    center_y = 180
+
+    radius = 120
+
+    for i in range(number_of_aliens):
+        angle = (2 * math.pi * i) / number_of_aliens
+
+        x = center_x + radius * math.cos(angle)
+        y = center_y + radius * math.sin(angle)
+
+        positions.append((int(x), int(y)))
+
+    return positions
