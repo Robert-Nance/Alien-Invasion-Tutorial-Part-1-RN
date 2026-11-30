@@ -34,6 +34,23 @@ class Alien(Sprite):
         # Store the alien's exact horizontal position.
         self.x = float(self.rect.x)
 
+        self.frames = [
+            self.image,
+            pygame.transform.flip(self.image, True, False)
+        ]
+
+        self.frame_index = 0
+        self.animation_delay = 250
+        self.last_animation_time = pygame.time.get_ticks()
+
+    def _animate(self):
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_animation_time >= self.animation_delay:
+            self.frame_index = (self.frame_index + 1) % 2
+            self.image = self.frames[self.frame_index]
+            self.last_animation_time = current_time
+
     def check_edges(self):
         """Return True if alien is at edge of screen."""
         screen_rect = self.screen.get_rect()
