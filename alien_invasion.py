@@ -45,7 +45,7 @@ class AlienInvasion:
         explosion_path = (
             Path(__file__).resolve().parent
             / "sounds"
-            / "Explosion.wav"
+            / "CrumpleExplosion.wav"
         )
 
         self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
