@@ -1,5 +1,7 @@
 import pygame
 from pygame.sprite import Sprite
+from pathlib import Path
+import random
 
 class Alien(Sprite):
     """A class to represent a single alien in the fleet."""
@@ -10,8 +12,19 @@ class Alien(Sprite):
         self.screen = ai_game.screen
         self.settings = ai_game.settings
 
-        # Load the alien image and set its rect attribute.
-        self.image = pygame.image.load('images/alien.bmp')
+        # List of aliens.
+        alien_images = [
+            "Box.png",
+            "Cyclops.png",
+            "Horn.png"
+        ]
+
+        # Randomly select an alien.
+        selected_image = random.choice(alien_images)
+
+        # Load the alien image.
+        image_path = Path(__file__).resolve().parent / "images" / selected_image
+        self.image = pygame.image.load(str(image_path))
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen.
@@ -21,12 +34,30 @@ class Alien(Sprite):
         # Store the alien's exact horizontal position.
         self.x = float(self.rect.x)
 
+        self.frames = [
+            self.image,
+            pygame.transform.flip(self.image, True, False)
+        ]
+
+        self.frame_index = 0
+        self.animation_delay = 250
+        self.last_animation_time = pygame.time.get_ticks()
+
+    def _animate(self):
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.last_animation_time >= self.animation_delay:
+            self.frame_index = (self.frame_index + 1) % 2
+            self.image = self.frames[self.frame_index]
+            self.last_animation_time = current_time
+
     def check_edges(self):
         """Return True if alien is at edge of screen."""
         screen_rect = self.screen.get_rect()
         return (self.rect.right >= screen_rect.right) or (self.rect.left <= 0)
 
     def update(self):
+        self._animate()
         """Move the alien to the right or left."""
         self.x += self.settings.alien_speed * self.settings.fleet_direction
         self.rect.x = self.x
