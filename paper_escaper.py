@@ -250,6 +250,7 @@ class PaperEscaper:
             if self.stats.level < 3:
                 self.settings.increase_speed()
                 self.stats.level += 1
+                self.ship.change_image(self.stats.level)
                 self.sb.prep_level()
                 self._create_fleet()
 
