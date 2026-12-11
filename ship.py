@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import pygame
@@ -14,8 +15,11 @@ class Ship(Sprite):
         self.settings = ai_game.settings
         self.screen_rect = self.screen.get_rect()
 
-        # Load the ship image.
-        self.change_image(ai_game.stats.level)
+        # Start with the original ship image.
+        self.image = pygame.image.load(
+            str(Path(__file__).resolve().parent / "images" / "PaperShip.png")
+        )
+        self.rect = self.image.get_rect()
 
         # Start at the bottom center of the screen.
         self.rect.midbottom = self.screen_rect.midbottom
@@ -27,9 +31,12 @@ class Ship(Sprite):
         self.moving_right = False
         self.moving_left = False
 
+        # Change the image if starting at a later level.
+        self.change_image(ai_game.stats.level)
+
     def change_image(self, level):
         """Change the ship image based on the current level."""
-        
+
         if level >= 2:
             image_name = "Level2Ship.png"
         else:
@@ -41,7 +48,8 @@ class Ship(Sprite):
             / image_name
         )
 
-        old_midbottom = self.rect.midbottom if hasattr(self, "rect") else self.screen_rect.midbottom
+        # Preserve the ship's current position.
+        old_midbottom = self.rect.midbottom
 
         self.image = pygame.image.load(str(image_path))
         self.rect = self.image.get_rect()
@@ -58,7 +66,6 @@ class Ship(Sprite):
         if self.moving_left and self.rect.left > self.screen_rect.left:
             self.x -= self.settings.ship_speed
 
-        # Update the rectangle from the precise position.
         self.rect.x = self.x
 
     def blitme(self):
