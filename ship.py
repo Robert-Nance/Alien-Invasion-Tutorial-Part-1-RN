@@ -34,6 +34,7 @@ class Ship(Sprite):
         # Change the image if starting at a later level.
         self.change_image(ai_game.stats.level)
 
+    
     def change_image(self, level):
         """Change the ship image based on the current level."""
 
@@ -48,14 +49,18 @@ class Ship(Sprite):
             / image_name
         )
 
-        # Preserve the ship's current position.
-        old_midbottom = self.rect.midbottom
+        # Preserve the ship's position if it already has a rectangle.
+        if self.rect is not None:
+            old_midbottom = self.rect.midbottom
+        else:
+            old_midbottom = self.screen_rect.midbottom
 
         self.image = pygame.image.load(str(image_path))
         self.rect = self.image.get_rect()
         self.rect.midbottom = old_midbottom
 
         self.x = float(self.rect.x)
+
 
     def update(self):
         """Update the ship's position based on movement flags."""
