@@ -15,9 +15,7 @@ class Ship(Sprite):
         self.screen_rect = self.screen.get_rect()
 
         # Load the ship image.
-        image_path = Path(__file__).resolve().parent / "images" / "PaperShip.png"
-        self.image = pygame.image.load(str(image_path))
-        self.rect = self.image.get_rect()
+        self.change_image(ai_game.stats.level)
 
         # Start at the bottom center of the screen.
         self.rect.midbottom = self.screen_rect.midbottom
@@ -28,6 +26,28 @@ class Ship(Sprite):
         # Movement flags.
         self.moving_right = False
         self.moving_left = False
+
+    def change_image(self, level):
+        """Change the ship image based on the current level."""
+        
+        if level >= 2:
+            image_name = "Level2Ship.png"
+        else:
+            image_name = "PaperShip.png"
+
+        image_path = (
+            Path(__file__).resolve().parent
+            / "images"
+            / image_name
+        )
+
+        old_midbottom = self.rect.midbottom if hasattr(self, "rect") else self.screen_rect.midbottom
+
+        self.image = pygame.image.load(str(image_path))
+        self.rect = self.image.get_rect()
+        self.rect.midbottom = old_midbottom
+
+        self.x = float(self.rect.x)
 
     def update(self):
         """Update the ship's position based on movement flags."""
