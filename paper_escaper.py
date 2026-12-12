@@ -39,8 +39,21 @@ class PaperEscaper:
             / "sounds"
             / "BulletSound.wav"
         )
-        self.bullet_sound = pygame.mixer.Sound(str(sound_path))
-        self.bullet_sound.set_volume(1.0)
+        self.bullet_sound_level1 = pygame.mixer.Sound(str(sound_path))
+
+        level2_sound_path = (
+            Path(__file__).resolve().parent 
+            / "sounds"
+            / "Level2BulletSound.wav"
+        )
+        self.bullet_sound_level2 = pygame.mixer.Sound(
+            str(level2_sound_path)
+            )
+
+        self.bullet_sound_level1.set_volume(0.5)
+        self.bullet_sound_level2.set_volume(0.5)
+
+        self.bullet_sound = self.bullet_sound_level1
 
         explosion_path = (
             Path(__file__).resolve().parent
@@ -172,9 +185,11 @@ class PaperEscaper:
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
+            self.bullet_sound = self.bullet_sound_level1
             self.sb.prep_score()
             self.sb.prep_level()
             self.sb.prep_ships()
+            
             self.game_active = True
 
             # Get rid of any remaining aliens and bullets.
@@ -251,6 +266,8 @@ class PaperEscaper:
                 self.settings.increase_speed()
                 self.stats.level += 1
                 self.ship.change_image(self.stats.level)
+                if self.stats.level >= 2:
+                    self.bullet_sound = self.bullet_sound_level2
                 self.sb.prep_level()
                 self._create_fleet()
 
