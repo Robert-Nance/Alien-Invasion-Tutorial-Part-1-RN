@@ -14,10 +14,15 @@ class Bullet(Sprite):
         self.screen = ai_game.screen
         self.settings = ai_game.settings
 
+        if ai_game.stats.level >= 2:
+            bullet_name = "Level2Bullet.png"
+        else:
+            bullet_name = "Bullet.png"
+
         bullet_path = (
             Path(__file__).resolve().parent
-            / "images" 
-            / "Bullet.png"
+            / "images"
+            / bullet_name
         )
         self.image = pygame.image.load(str(bullet_path))
 
