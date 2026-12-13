@@ -61,3 +61,24 @@ def create_diamond(screen_width, alien_width, alien_height):
             positions.append((x, y))
 
     return positions
+
+def create_rectangle(screen_width, alien_width, alien_height):
+    """Return a rectangular formation."""
+    positions = []
+
+    rows = 4
+    columns = 8
+    spacing_x = alien_width + 15
+    spacing_y = alien_height + 15
+
+    total_width = columns * spacing_x
+    start_x = (screen_width - total_width) // 2
+
+    for row in range(rows):
+        y = 50 + row * spacing_y
+
+        for column in range(columns):
+            x = start_x + column * spacing_x
+            positions.append((x, y))
+
+    return positions
