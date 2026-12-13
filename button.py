@@ -13,7 +13,7 @@ class Button:
         self.width, self.height = 200, 50
 
         # button colors
-        self.button_color = (240, 230, 200)
+        self.paper_color = (240, 230, 200)
         self.hover_color = (250, 240, 210)
         self.text_color = (55, 50, 40)
         self.border_color = (100, 80, 60)
