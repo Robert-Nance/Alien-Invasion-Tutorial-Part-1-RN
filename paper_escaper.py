@@ -204,9 +204,27 @@ class PaperEscaper:
                 self._check_play_button(mouse_pos)
 
     def _check_play_button(self, mouse_pos):
-        """Start a new game when the player clicks Play."""
+        """Respond to clicks on the menu buttons."""
+
+        # If the story is open, check for the Back button.
+        if self.story_active:
+            if self.back_button.rect.collidepoint(mouse_pos):
+                self.story_active = False
+            return
+
+        # Don't allow menu buttons to be clicked during gameplay.
+        if self.game_active:
+            return
+
+        # Check whether the Story button was clicked.
+        if self.story_button.rect.collidepoint(mouse_pos):
+            self.story_active = True
+            return
+
+        # Check whether the Play button was clicked.
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
-        if button_clicked and not self.game_active:
+
+        if button_clicked:
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
@@ -216,7 +234,7 @@ class PaperEscaper:
             self.sb.prep_score()
             self.sb.prep_level()
             self.sb.prep_ships()
-            
+
             self.game_active = True
 
             # Get rid of any remaining aliens and bullets.
