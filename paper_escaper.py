@@ -91,18 +91,7 @@ class PaperEscaper:
         )
 
             # background image
-        background_path = (
-        Path(__file__).resolve().parent 
-            / "images" 
-            / "PaperBackground.jpg"
-        )
-        self.background = pygame.image.load(str(background_path))
-
-        # Resize background to fit the screen
-        self.background = pygame.transform.scale(
-            self.background,
-            (self.settings.screen_width, self.settings.screen_height)
-        )
+        self._change_background(1)
 
         pygame.display.set_caption("Paper Escaper - Track 2")
 
@@ -303,6 +292,26 @@ class PaperEscaper:
         # If so, remove the bullet and the alien.
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True)
+
+    def _change_background(self, level):
+        """Change the background image based on the current level."""
+        if level >= 4:
+            background_name = "Level4Background.png"
+        else:
+            background_name = "PaperBackground.jpg"
+
+        background_path = (
+            Path(__file__).resolve().parent
+            / "images"
+            / background_name
+        )
+
+        self.background = pygame.image.load(str(background_path))
+
+        self.background = pygame.transform.scale(
+            self.background,
+            (self.settings.screen_width, self.settings.screen_height)
+        )
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
