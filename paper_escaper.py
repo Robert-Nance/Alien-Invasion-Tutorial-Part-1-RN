@@ -34,6 +34,7 @@ class PaperEscaper:
         """Initialize the game and create game resources."""
         pygame.init()
 
+        # Bullet sound effects
         sound_path = (
             Path(__file__).resolve().parent 
             / "sounds"
@@ -55,14 +56,29 @@ class PaperEscaper:
 
         self.bullet_sound = self.bullet_sound_level1
 
+        # explosion sound effects
         explosion_path = (
             Path(__file__).resolve().parent
             / "sounds"
             / "CrumpleExplosion.wav"
         )
 
-        self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
-        self.explosion_sound.set_volume(1.0)
+        self.explosion_sound_level1 = pygame.mixer.Sound(
+            str(explosion_path)
+        )
+
+        level3_explosion_path = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level3Explosion.wav"
+        )
+        self.explosion_sound_level3 = pygame.mixer.Sound(
+            str(level3_explosion_path)
+        )
+        self.explosion_sound_level1.set_volume(0.8)
+        self.explosion_sound_level3.set_volume(0.8)
+
+        self.explosion_sound = self.explosion_sound_level1
 
         self.settings = Settings()
 
@@ -186,6 +202,7 @@ class PaperEscaper:
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
             self.bullet_sound = self.bullet_sound_level1
+            self.explosion_sound = self.explosion_sound_level1
             self.sb.prep_score()
             self.sb.prep_level()
             self.sb.prep_ships()
@@ -266,8 +283,13 @@ class PaperEscaper:
                 self.settings.increase_speed()
                 self.stats.level += 1
                 self.ship.change_image(self.stats.level)
+
                 if self.stats.level >= 2:
                     self.bullet_sound = self.bullet_sound_level2
+
+                if self.stats.level >= 3:
+                    self.explosion_sound = self.explosion_sound_level3
+
                 self.sb.prep_level()
                 self._create_fleet()
 
