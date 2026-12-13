@@ -20,7 +20,9 @@ class Button:
         self.font = pygame.font.SysFont(None, 42)
 
         # Build the button's rect object and center it.
-        self.rect = pygame.Rect(0, 0, self.width, self.height)
+        self.rect = pygame.Rect(
+            0, 0, self.width, self.height
+        )
         self.rect.center = self.screen_rect.center
 
         # The button message needs to be prepped only once.
@@ -28,7 +30,9 @@ class Button:
 
     def _prep_msg(self, msg):
         """Turn msg into a rendered image and center text on the button."""
-        self.msg_image = self.font.render(msg, True, self.text_color, self.button_color)
+        self.msg_image = self.font.render(
+            msg, True, self.text_color
+        )
         self.msg_image_rect = self.msg_image.get_rect()
         self.msg_image_rect.center = self.rect.center
 
