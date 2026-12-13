@@ -283,6 +283,7 @@ class PaperEscaper:
                 self.settings.increase_speed()
                 self.stats.level += 1
                 self.ship.change_image(self.stats.level)
+                self.sb.prep_ships()
 
                 if self.stats.level >= 2:
                     self.bullet_sound = self.bullet_sound_level2
