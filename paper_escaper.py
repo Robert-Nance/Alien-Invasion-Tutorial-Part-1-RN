@@ -141,6 +141,10 @@ class PaperEscaper:
             positions = create_diamond(
                 screen_width, alien_width, alien_height
             )
+        elif self.stats.level == 4:
+            positions = create_rectangle(
+                screen_width, alien_width, alien_height
+            )
 
         # Create an alien at every generated position.
         for x, y in positions:
