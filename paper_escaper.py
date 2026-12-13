@@ -269,7 +269,7 @@ class PaperEscaper:
             # Destroy existing bullets and create a new fleet.
             self.bullets.empty()
 
-            if self.stats.level < 3:
+            if self.stats.level < 4:
                 self.settings.increase_speed()
                 self.stats.level += 1
                 self.ship.change_image(self.stats.level)
