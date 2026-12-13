@@ -11,9 +11,13 @@ class Button:
 
         # Set the dimensions and properties of the button.
         self.width, self.height = 200, 50
-        self.button_color = (0, 135, 0)
-        self.text_color = (255, 255, 255)
-        self.font = pygame.font.SysFont(None, 48)
+
+        # button colors
+        self.button_color = (240, 230, 200)
+        self.hover_color = (250, 240, 210)
+        self.text_color = (55, 50, 40)
+        self.border_color = (100, 80, 60)
+        self.font = pygame.font.SysFont(None, 42)
 
         # Build the button's rect object and center it.
         self.rect = pygame.Rect(0, 0, self.width, self.height)
