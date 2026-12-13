@@ -23,7 +23,8 @@ from pathlib import Path
 from formation import (
     create_wedge,
     create_circle,
-    create_diamond
+    create_diamond,
+    create_rectangle
 )
 
 
