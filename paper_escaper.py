@@ -118,6 +118,21 @@ class PaperEscaper:
 
         # Make the Play button.
         self.play_button = Button(self, "Play")
+        self.play_button.set_position(
+            (self.screen.get_rect().centerx, 350)
+        )
+
+        self.story_button = Button(self, "Story")
+        self.story_button.set_position(
+            (self.screen.get_rect().centerx, 420)
+        )
+
+        self.back_button = Button(self, "Back")
+        self.back_button.set_position(
+            (self.screen.get_rect().centerx, 650)
+        )
+
+        self.story_active = False
 
     def _create_fleet(self):
         """Create an alien fleet using the current level's formation."""

@@ -32,3 +32,7 @@ class Button:
         """Draw the button and then draw the message."""
         self.screen.fill(self.button_color, self.rect)
         self.screen.blit(self.msg_image, self.msg_image_rect)
+
+    def set_position(self, center):
+        self.rect.center = center
+        self.msg_image_rect.center = self.rect.center
