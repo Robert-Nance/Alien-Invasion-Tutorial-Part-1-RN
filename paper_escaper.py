@@ -411,20 +411,25 @@ class PaperEscaper:
         """Redraw the screen and all game elements."""
         self.screen.blit(self.background, (0,0))
 
-        # Draw bullets.
-        for bullet in self.bullets.sprites():
-            bullet.draw_bullet()
+        if self.story_active:
+            self._draw_story_screen()
 
-        # Draw the ship on top of the background.
-        self.ship.blitme()
-        self.aliens.draw(self.screen)
+        else:
+            # Draw bullets.
+            for bullet in self.bullets.sprites():
+                bullet.draw_bullet()
 
-        # Draw the score information.
-        self.sb.show_score()
+            # Draw the ship on top of the background.
+            self.ship.blitme()
+            self.aliens.draw(self.screen)
 
-        # Draw the Play button if the game is inactive.
-        if not self.game_active:
-            self.play_button.draw_button()
+            # Draw the score information.
+            self.sb.show_score()
+
+            # Draw the Play button if the game is inactive.
+            if not self.game_active:
+                self.play_button.draw_button()
+                self.story_button.draw_button()
 
         # Display the completed frame.
         pygame.display.flip()
@@ -494,8 +499,8 @@ class PaperEscaper:
 
             y_position += 34
 
-    # Draw the Back button.
-    self.back_button.draw_button()
+        # Draw the Back button.
+        self.back_button.draw_button()
 
 
 if __name__ == "__main__":
