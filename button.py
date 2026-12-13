@@ -37,9 +37,74 @@ class Button:
         self.msg_image_rect.center = self.rect.center
 
     def draw_button(self):
-        """Draw the button and then draw the message."""
-        self.screen.fill(self.button_color, self.rect)
-        self.screen.blit(self.msg_image, self.msg_image_rect)
+        """Draw a paper-style button."""
+
+        # Create a slightly angled paper shape.
+        x = self.rect.x
+        y = self.rect.y
+        w = self.rect.width
+        h = self.rect.height
+
+        points = [
+            (x + 5, y),
+            (x + w - 15, y),
+            (x + w, y + 12),
+            (x + w - 3, y + h - 5),
+            (x + w - 15, y + h),
+            (x + 5, y + h - 2),
+            (x, y + h - 12)
+        ]
+
+        # Draw a shadow behind the paper.
+        shadow_points = [
+            (px + 5, py + 5) for px, py in points
+        ]
+
+        pygame.draw.polygon(
+            self.screen,
+            self.shadow_color,
+            shadow_points
+        )
+
+        # Change paper color when hovered over.
+        mouse_pos = pygame.mouse.get_pos()
+
+        if self.rect.collidepoint(mouse_pos):
+            color = self.hover_color
+        else:
+            color = self.paper_color
+
+        # Draw the paper.
+        pygame.draw.polygon(
+            self.screen,
+            color,
+            points
+        )
+
+        # Draw the paper outline.
+        pygame.draw.polygon(
+            self.screen,
+            self.border_color,
+            points,
+            2
+        )
+
+        # Draw a folded corner.
+        pygame.draw.polygon(
+            self.screen,
+            (210, 195, 160),
+            [
+                (x + w - 15, y),
+                (x + w - 15, y + 12),
+                (x + w, y + 12)
+            ]
+        )
+
+        # Draw the button text.
+        self.screen.blit(
+            self.msg_image,
+            self.msg_image_rect
+        )
 
     def set_position(self, center):
         self.rect.center = center
