@@ -429,6 +429,74 @@ class PaperEscaper:
         # Display the completed frame.
         pygame.display.flip()
 
+    def _draw_story_screen(self):
+        """Display the story of Paper Escaper."""
+
+        # Create the story text box.
+        story_box = pygame.Rect(130, 100, 940, 620)
+
+        pygame.draw.rect(
+            self.screen,
+            (245, 235, 205),
+            story_box
+        )
+
+        pygame.draw.rect(
+            self.screen,
+            (60, 60, 60),
+            story_box,
+            4
+        )
+
+        # Create the title.
+        title_font = pygame.font.SysFont(None, 60)
+        title_image = title_font.render(
+            "The Story of Paper Escaper",
+            True,
+            (30, 30, 30)
+        )
+
+        title_rect = title_image.get_rect(
+            center=(self.screen.get_rect().centerx, 160)
+        )
+
+        self.screen.blit(title_image, title_rect)
+
+        # Create the story text.
+        story_font = pygame.font.SysFont(None, 34)
+
+        story_lines = [
+            "Robert was tasked with making a game for his Python class.",
+            "Unsure of what he wanted the theme to be, he decided to",
+            "use his background in art to come up with alien designs",
+            "and level layouts.",
+            "",
+            "He gets closer and closer to completion with each completed",
+            "level.",
+            "",
+            "Can you help him fully realize his vision and escape the page?"
+        ]
+
+        y_position = 230
+
+        for line in story_lines:
+            line_image = story_font.render(
+                line,
+                True,
+                (30, 30, 30)
+            )
+
+            line_rect = line_image.get_rect(
+                center=(self.screen.get_rect().centerx, y_position)
+            )
+
+            self.screen.blit(line_image, line_rect)
+
+            y_position += 34
+
+    # Draw the Back button.
+    self.back_button.draw_button()
+
 
 if __name__ == "__main__":
     ai = PaperEscaper()
