@@ -16,8 +16,8 @@ class Scoreboard:
         self.stats = ai_game.stats
 
         # Font settings for scoring information.
-        self.text_color = (30, 30, 30)
-        self.font = pygame.font.SysFont("Courier New", 48)
+        self.text_color = (255, 255, 255)
+        self.font = pygame.font.SysFont("Courier New", 48, bold=True)
 
         # Prepare the initial score images.
         self.prep_score()
