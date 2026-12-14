@@ -290,6 +290,7 @@ class PaperEscaper:
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
+            self.ship.change_image(self.stats.level)
             self._change_background(self.stats.level)
             self.bullet_sound = self.bullet_sound_level1
             self.explosion_sound = self.explosion_sound_level1
