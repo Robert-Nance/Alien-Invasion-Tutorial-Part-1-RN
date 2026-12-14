@@ -286,6 +286,7 @@ class PaperEscaper:
 
         if button_clicked:
             self.button_sound.play()
+            self._play_music(self.main_music)
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
@@ -381,18 +382,15 @@ class PaperEscaper:
                 if self.stats.level >= 3:
                     self.explosion_sound = self.explosion_sound_level3
 
+                if self.stats.level == 4:
+                    self._play_music(self.level4_music)
+
                 self.sb.prep_level()
                 self._create_fleet()
 
             else:
                 self.game_active = False
                 pygame.mouse.set_visible(True)
-
-
-        # Check for bullet-alien collisions.
-        # If so, remove the bullet and the alien.
-        collisions = pygame.sprite.groupcollide(
-            self.bullets, self.aliens, True, True)
 
     def _change_background(self, level):
         """Change the background image based on the current level."""
@@ -433,6 +431,7 @@ class PaperEscaper:
             sleep(0.5)
         else:
             self.game_active = False
+            self._play_music(self.game_over_music)
             pygame.mouse.set_visible(True)
 
     def _update_aliens(self):
