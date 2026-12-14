@@ -468,9 +468,9 @@ class PaperEscaper:
         self.screen.blit(title_image, title_rect)
 
         # Create the story text.
-        story_font = pygame.font.SysFont("Courier New", 34)
+        story_font = pygame.font.SysFont("Courier New", 28)
 
-        story_lines = [
+        story_paragraphs = [
             "Robert was tasked with making a game for his Python class.",
             "Unsure of what he wanted the theme to be, he decided to",
             "use his background in art to come up with alien designs",
@@ -483,22 +483,43 @@ class PaperEscaper:
         ]
 
         y_position = 230
+        text_x = 190
+        max_width = 820
+        line_spacing = 8
+        paragraph_spacing = 20
 
-        for line in story_lines:
-            line_image = story_font.render(
-                line,
-                True,
-                (30, 30, 30)
-            )
+        for paragraph in story_paragraphs:
+            words = paragraph.split()
+            line = ""
 
-            line_rect = line_image.get_rect(
-                center=(self.screen.get_rect().centerx, y_position)
-            )
+            for word in words:
+                test_line = line + word + " "
 
-            self.screen.blit(line_image, line_rect)
+                if story_font.size(test_line)[0] <= max_width:
+                    line = test_line
+                else:
+                    line_image = story_font.render(
+                        line, True, (30, 30, 30)
+                    )
+                    self.screen.blit(
+                        line_image, (text_x, y_position)
+                    )
 
-            y_position += 34
+                    y_position += story_font.get_height() + line_spacing
+                    line = word + " "
 
+            if line:
+                line_image = story_font.render(
+                    line, True, (30, 30, 30)
+                )
+                self.screen.blit(
+                    line_image, (text_x, y_position)
+                )
+
+                y_position += story_font.get_height() + line_spacing
+
+            y_position += paragraph_spacing
+            
         # Draw the Back button.
         self.back_button.draw_button()
 
