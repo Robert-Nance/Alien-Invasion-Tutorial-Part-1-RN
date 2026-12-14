@@ -81,6 +81,16 @@ class PaperEscaper:
 
         self.explosion_sound = self.explosion_sound_level1
 
+        button_sound_path = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "ButtonSound.wav"
+        )
+        
+        self.button_sound = pygame.mixer.Sound(str(button_sound_path))
+        
+        self.button_sound.set_volume(0.5)
+
         self.settings = Settings()
 
         # Create the game window.
@@ -218,6 +228,7 @@ class PaperEscaper:
         # If the story is open, check for the Back button.
         if self.story_active:
             if self.back_button.rect.collidepoint(mouse_pos):
+                self.button_sound.play()
                 self.story_active = False
             return
 
@@ -227,6 +238,7 @@ class PaperEscaper:
 
         # Check whether the Story button was clicked.
         if self.story_button.rect.collidepoint(mouse_pos):
+            self.button_sound.play()
             self.story_active = True
             return
 
@@ -234,6 +246,7 @@ class PaperEscaper:
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
 
         if button_clicked:
+            self.button_sound.play()
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
