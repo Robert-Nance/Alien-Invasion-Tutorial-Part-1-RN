@@ -187,7 +187,7 @@ class PaperEscaper:
             pygame.mixer.music.fadeout(1000)
 
         pygame.mixer.music.load(str(music_path))
-        pygame.mixer.music.set_volume(0.35)
+        pygame.mixer.music.set_volume(0.15)
         pygame.mixer.music.play(-1)
 
         self.current_music = music_path
