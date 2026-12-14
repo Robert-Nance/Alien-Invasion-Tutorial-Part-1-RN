@@ -37,7 +37,7 @@ class Scoreboard:
     def prep_level(self):
         """Turn level into a rendered image."""
         level_str = str(self.stats.level)
-        self.level_image = self.font.render(level_str, True, self.text_color)
+        self.level_image = self.font.render(level_str, True, self.text_color, self.settings.bg_color)
 
         # Position the level below the score.
         self.level_rect = self.level_image.get_rect()
@@ -49,7 +49,7 @@ class Scoreboard:
         rounded_score = round(self.stats.score, -1)
         score_str = f"{rounded_score:,}"
         self.score_image = self.font.render(
-            score_str, True, self.text_color, self.settings.bg_color
+            score_str, True, (255, 255, 255)
         )
 
         # Display the score at the top right of the screen.
