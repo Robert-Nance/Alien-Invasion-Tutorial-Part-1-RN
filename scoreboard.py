@@ -25,7 +25,7 @@ class Scoreboard:
         self.prep_level()
         self.prep_ships()
 
-    def _draw_outlined_text(self, text_image, text_rect):
+    def _draw_outlined_text(self, text_image, outline_image, text_rect):
         for x_offset in [-2, 0, 2]:
             for y_offset in [-2, 0, 2]:
                 if x_offset != 0 or y_offset != 0:
