@@ -18,7 +18,7 @@ class Button:
         self.text_color = (55, 50, 40)
         self.border_color = (100, 80, 60)
         self.shadow_color = (40, 40, 30)
-        self.font = pygame.font.SysFont(None, 42)
+        self.font = pygame.font.SysFont("Courier New", 42)
 
         # Build the button's rect object and center it.
         self.rect = pygame.Rect(
