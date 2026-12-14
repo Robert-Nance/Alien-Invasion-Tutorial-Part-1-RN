@@ -468,7 +468,7 @@ class PaperEscaper:
         self.screen.blit(title_image, title_rect)
 
         # Create the story text.
-        story_font = pygame.font.SysFont("Courier New", 28)
+        story_font = pygame.font.SysFont("Courier New", 22)
 
         story_paragraphs = [
             "Robert was tasked with making a game for his Python class.",
@@ -476,8 +476,8 @@ class PaperEscaper:
             "use his background in art to come up with alien designs",
             "and level layouts.",
             "",
-            "He gets closer and closer to completion with each completed",
-            "level.",
+            "He gets closer and closer to having all the assets", 
+            "with each completed level.",
             "",
             "Can you help him fully realize his vision and escape the page?"
         ]
@@ -519,7 +519,7 @@ class PaperEscaper:
                 y_position += story_font.get_height() + line_spacing
 
             y_position += paragraph_spacing
-            
+
         # Draw the Back button.
         self.back_button.draw_button()
 
