@@ -89,7 +89,7 @@ class PaperEscaper:
         
         self.button_sound = pygame.mixer.Sound(str(button_sound_path))
         
-        self.button_sound.set_volume(0.5)
+        self.button_sound.set_volume(0.8)
 
         self.settings = Settings()
 
