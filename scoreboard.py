@@ -16,14 +16,29 @@ class Scoreboard:
         self.stats = ai_game.stats
 
         # Font settings for scoring information.
-        self.text_color = (30, 30, 30)
-        self.font = pygame.font.SysFont(None, 48)
+        self.text_color = (255, 255, 255)
+        self.font = pygame.font.SysFont("Courier New", 48, bold=True)
 
         # Prepare the initial score images.
         self.prep_score()
         self.prep_high_score()
         self.prep_level()
         self.prep_ships()
+
+    def _draw_outlined_text(self, text_image, outline_image, text_rect):
+        for x_offset in [-2, 0, 2]:
+            for y_offset in [-2, 0, 2]:
+                if x_offset != 0 or y_offset != 0:
+                    outline_rect = text_rect.copy()
+                    outline_rect.x += x_offset
+                    outline_rect.y += y_offset
+
+                    self.screen.blit(
+                        outline_image,
+                        outline_rect
+                    )
+
+        self.screen.blit(text_image, text_rect)
 
     def prep_ships(self):
         """Show how many ships are left."""
@@ -37,7 +52,13 @@ class Scoreboard:
     def prep_level(self):
         """Turn level into a rendered image."""
         level_str = str(self.stats.level)
-        self.level_image = self.font.render(level_str, True, self.text_color, self.settings.bg_color)
+
+        self.level_outline = self.font.render(
+            level_str, True, (0, 0, 0)
+            )
+        self.level_image = self.font.render(
+            level_str, True, (255, 255, 255)
+            )
 
         # Position the level below the score.
         self.level_rect = self.level_image.get_rect()
@@ -48,8 +69,12 @@ class Scoreboard:
         """Turn the score into a rendered image."""
         rounded_score = round(self.stats.score, -1)
         score_str = f"{rounded_score:,}"
+
+        self.score_outline = self.font.render(
+            score_str, True, (0, 0, 0)
+        )
         self.score_image = self.font.render(
-            score_str, True, self.text_color, self.settings.bg_color
+            score_str, True, (255, 255, 255)
         )
 
         # Display the score at the top right of the screen.
@@ -59,9 +84,9 @@ class Scoreboard:
 
     def show_score(self):
         """Draw the scores and level to the screen."""
-        self.screen.blit(self.score_image, self.score_rect)
-        self.screen.blit(self.high_score_image, self.high_score_rect)
-        self.screen.blit(self.level_image, self.level_rect)
+        self._draw_outlined_text(self.score_image, self.score_outline, self.score_rect)
+        self._draw_outlined_text(self.high_score_image, self.high_score_outline, self.high_score_rect)
+        self._draw_outlined_text(self.level_image, self.level_outline, self.level_rect)
         self.ships.draw(self.screen)
     
     def check_high_score(self):
@@ -74,8 +99,12 @@ class Scoreboard:
         """Turn the high score into a rendered image."""
         high_score = round(self.stats.high_score, -1)
         high_score_str = f"{high_score:,}"
+
+        self.high_score_outline = self.font.render(
+            high_score_str, True, (0, 0, 0)
+        )
         self.high_score_image = self.font.render(
-            high_score_str, True, self.text_color, self.settings.bg_color
+            high_score_str, True, (255, 255, 255)
         )
 
         # Center the high score at the top of the screen.

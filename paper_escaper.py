@@ -23,7 +23,8 @@ from pathlib import Path
 from formation import (
     create_wedge,
     create_circle,
-    create_diamond
+    create_diamond,
+    create_rectangle
 )
 
 
@@ -34,23 +35,87 @@ class PaperEscaper:
         """Initialize the game and create game resources."""
         pygame.init()
 
+        # Bullet sound effects
         sound_path = (
             Path(__file__).resolve().parent 
             / "sounds"
             / "BulletSound.wav"
         )
-        self.bullet_sound = pygame.mixer.Sound(str(sound_path))
-        self.bullet_sound.set_volume(1.0)
+        self.bullet_sound_level1 = pygame.mixer.Sound(str(sound_path))
 
+        level2_sound_path = (
+            Path(__file__).resolve().parent 
+            / "sounds"
+            / "Level2BulletSound.wav"
+        )
+        self.bullet_sound_level2 = pygame.mixer.Sound(
+            str(level2_sound_path)
+            )
+
+        self.bullet_sound_level1.set_volume(0.5)
+        self.bullet_sound_level2.set_volume(0.5)
+
+        self.bullet_sound = self.bullet_sound_level1
+
+        # explosion sound effects
         explosion_path = (
             Path(__file__).resolve().parent
             / "sounds"
             / "CrumpleExplosion.wav"
         )
 
-        self.explosion_sound = pygame.mixer.Sound(str(explosion_path))
-        self.explosion_sound.set_volume(1.0)
+        self.explosion_sound_level1 = pygame.mixer.Sound(
+            str(explosion_path)
+        )
 
+        level3_explosion_path = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level3Explosion.wav"
+        )
+        self.explosion_sound_level3 = pygame.mixer.Sound(
+            str(level3_explosion_path)
+        )
+        self.explosion_sound_level1.set_volume(0.8)
+        self.explosion_sound_level3.set_volume(0.8)
+
+        self.explosion_sound = self.explosion_sound_level1
+
+        # Button Sound
+        button_sound_path = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "ButtonSound.wav"
+        )
+        
+        self.button_sound = pygame.mixer.Sound(str(button_sound_path))
+        
+        self.button_sound.set_volume(0.8)
+
+        # Background Music
+        self.main_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level123_MainMenu.wav"
+        )
+
+        self.level4_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level4Music.wav"
+        )
+
+        self.game_over_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "GameOver.wav"
+        )
+
+        self.current_music = None
+
+        self._play_music(self.main_music)
+
+        # Settings
         self.settings = Settings()
 
         # Create the game window.
@@ -62,18 +127,7 @@ class PaperEscaper:
         )
 
             # background image
-        background_path = (
-        Path(__file__).resolve().parent 
-            / "images" 
-            / "PaperBackground.jpg"
-        )
-        self.background = pygame.image.load(str(background_path))
-
-        # Resize background to fit the screen
-        self.background = pygame.transform.scale(
-            self.background,
-            (self.settings.screen_width, self.settings.screen_height)
-        )
+        self._change_background(1)
 
         pygame.display.set_caption("Paper Escaper - Track 2")
 
@@ -99,6 +153,44 @@ class PaperEscaper:
 
         # Make the Play button.
         self.play_button = Button(self, "Play")
+        self.play_button.set_position(
+            (self.screen.get_rect().centerx, 350)
+        )
+
+        self.story_button = Button(self, "Story")
+        self.story_button.set_position(
+            (self.screen.get_rect().centerx, 420)
+        )
+
+        self.back_button = Button(self, "Back")
+        self.back_button.set_position(
+            (self.screen.get_rect().centerx, 650)
+        )
+
+        # Title Card
+        self.title_font = pygame.font.SysFont("Courier New", 72, bold=True)
+        self.title_image = self.title_font.render(
+            "Paper Escaper", True, (55, 50, 40)
+        )
+        self.title_rect = self.title_image.get_rect()
+        self.title_rect.centerx = self.screen.get_rect().centerx
+        self.title_rect.y = 220
+
+        self.story_active = False
+
+    def _play_music(self, music_path):
+
+        if self.current_music == music_path:
+            return
+
+        if self.current_music is not None:
+            pygame.mixer.music.fadeout(1000)
+
+        pygame.mixer.music.load(str(music_path))
+        pygame.mixer.music.set_volume(0.25)
+        pygame.mixer.music.play(-1)
+
+        self.current_music = music_path
 
     def _create_fleet(self):
         """Create an alien fleet using the current level's formation."""
@@ -120,6 +212,10 @@ class PaperEscaper:
             )
         elif self.stats.level == 3:
             positions = create_diamond(
+                screen_width, alien_width, alien_height
+            )
+        elif self.stats.level == 4:
+            positions = create_rectangle(
                 screen_width, alien_width, alien_height
             )
 
@@ -166,15 +262,42 @@ class PaperEscaper:
                 self._check_play_button(mouse_pos)
 
     def _check_play_button(self, mouse_pos):
-        """Start a new game when the player clicks Play."""
+        """Respond to clicks on the menu buttons."""
+
+        # If the story is open, check for the Back button.
+        if self.story_active:
+            if self.back_button.rect.collidepoint(mouse_pos):
+                self.button_sound.play()
+                self.story_active = False
+            return
+
+        # Don't allow menu buttons to be clicked during gameplay.
+        if self.game_active:
+            return
+
+        # Check whether the Story button was clicked.
+        if self.story_button.rect.collidepoint(mouse_pos):
+            self.button_sound.play()
+            self.story_active = True
+            return
+
+        # Check whether the Play button was clicked.
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
-        if button_clicked and not self.game_active:
+
+        if button_clicked:
+            self.button_sound.play()
+            self._play_music(self.main_music)
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
+            self.ship.change_image(self.stats.level)
+            self._change_background(self.stats.level)
+            self.bullet_sound = self.bullet_sound_level1
+            self.explosion_sound = self.explosion_sound_level1
             self.sb.prep_score()
             self.sb.prep_level()
             self.sb.prep_ships()
+
             self.game_active = True
 
             # Get rid of any remaining aliens and bullets.
@@ -247,9 +370,22 @@ class PaperEscaper:
             # Destroy existing bullets and create a new fleet.
             self.bullets.empty()
 
-            if self.stats.level < 3:
+            if self.stats.level < 4:
                 self.settings.increase_speed()
                 self.stats.level += 1
+                self.ship.change_image(self.stats.level)
+                self.sb.prep_ships()
+                self._change_background(self.stats.level)
+
+                if self.stats.level >= 2:
+                    self.bullet_sound = self.bullet_sound_level2
+
+                if self.stats.level >= 3:
+                    self.explosion_sound = self.explosion_sound_level3
+
+                if self.stats.level == 4:
+                    self._play_music(self.level4_music)
+
                 self.sb.prep_level()
                 self._create_fleet()
 
@@ -257,11 +393,25 @@ class PaperEscaper:
                 self.game_active = False
                 pygame.mouse.set_visible(True)
 
+    def _change_background(self, level):
+        """Change the background image based on the current level."""
+        if level >= 4:
+            background_name = "Level4Background.png"
+        else:
+            background_name = "PaperBackground.jpg"
 
-        # Check for bullet-alien collisions.
-        # If so, remove the bullet and the alien.
-        collisions = pygame.sprite.groupcollide(
-            self.bullets, self.aliens, True, True)
+        background_path = (
+            Path(__file__).resolve().parent
+            / "images"
+            / background_name
+        )
+
+        self.background = pygame.image.load(str(background_path))
+
+        self.background = pygame.transform.scale(
+            self.background,
+            (self.settings.screen_width, self.settings.screen_height)
+        )
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
@@ -282,6 +432,7 @@ class PaperEscaper:
             sleep(0.5)
         else:
             self.game_active = False
+            self._play_music(self.game_over_music)
             pygame.mouse.set_visible(True)
 
     def _update_aliens(self):
@@ -321,23 +472,118 @@ class PaperEscaper:
         """Redraw the screen and all game elements."""
         self.screen.blit(self.background, (0,0))
 
-        # Draw bullets.
-        for bullet in self.bullets.sprites():
-            bullet.draw_bullet()
+        if self.story_active:
+            self._draw_story_screen()
 
-        # Draw the ship on top of the background.
-        self.ship.blitme()
-        self.aliens.draw(self.screen)
+        else:
+            # Draw bullets.
+            for bullet in self.bullets.sprites():
+                bullet.draw_bullet()
 
-        # Draw the score information.
-        self.sb.show_score()
+            # Draw the ship on top of the background.
+            self.ship.blitme()
+            self.aliens.draw(self.screen)
 
-        # Draw the Play button if the game is inactive.
-        if not self.game_active:
-            self.play_button.draw_button()
+            # Draw the score information.
+            self.sb.show_score()
+
+            # Draw the Play button if the game is inactive.
+            if not self.game_active:
+                self.screen.blit(self.title_image, self.title_rect)
+                self.play_button.draw_button()
+                self.story_button.draw_button()
 
         # Display the completed frame.
         pygame.display.flip()
+
+    def _draw_story_screen(self):
+        """Display the story of Paper Escaper."""
+
+        # Create the story text box.
+        story_box = pygame.Rect(130, 100, 940, 620)
+
+        pygame.draw.rect(
+            self.screen,
+            (245, 235, 205),
+            story_box
+        )
+
+        pygame.draw.rect(
+            self.screen,
+            (60, 60, 60),
+            story_box,
+            4
+        )
+
+        # Create the title.
+        title_font = pygame.font.SysFont(None, 60)
+        title_image = title_font.render(
+            "The Story of Paper Escaper",
+            True,
+            (30, 30, 30)
+        )
+
+        title_rect = title_image.get_rect(
+            center=(self.screen.get_rect().centerx, 160)
+        )
+
+        self.screen.blit(title_image, title_rect)
+
+        # Create the story text.
+        story_font = pygame.font.SysFont("Courier New", 22)
+
+        story_paragraphs = [
+            "Robert was tasked with making a game for his Python class.",
+            "Unsure of what he wanted the theme to be, he decided to",
+            "use his background in art to come up with alien designs",
+            "and level layouts.",
+            "",
+            "He gets closer and closer to having all the assets", 
+            "with each completed level.",
+            "",
+            "Can you help him fully realize his vision and escape the page?"
+        ]
+
+        y_position = 230
+        text_x = 190
+        max_width = 820
+        line_spacing = 8
+        paragraph_spacing = 20
+
+        for paragraph in story_paragraphs:
+            words = paragraph.split()
+            line = ""
+
+            for word in words:
+                test_line = line + word + " "
+
+                if story_font.size(test_line)[0] <= max_width:
+                    line = test_line
+                else:
+                    line_image = story_font.render(
+                        line, True, (30, 30, 30)
+                    )
+                    self.screen.blit(
+                        line_image, (text_x, y_position)
+                    )
+
+                    y_position += story_font.get_height() + line_spacing
+                    line = word + " "
+
+            if line:
+                line_image = story_font.render(
+                    line, True, (30, 30, 30)
+                )
+                self.screen.blit(
+                    line_image, (text_x, y_position)
+                )
+
+                y_position += story_font.get_height() + line_spacing
+
+            y_position += paragraph_spacing
+
+        # Draw the Back button.
+        self.back_button.draw_button()
 
 
 if __name__ == "__main__":

@@ -13,11 +13,18 @@ class Alien(Sprite):
         self.settings = ai_game.settings
 
         # List of aliens.
-        alien_images = [
-            "Box.png",
-            "Cyclops.png",
-            "Horn.png"
-        ]
+        if ai_game.stats.level >= 3:
+            alien_images = [
+                "Level3Box.png",
+                "Level3Cyclops.png",
+                "Level3Horn.png"
+            ]
+        else:
+            alien_images = [
+                "Box.png",
+                "Cyclops.png",
+                "Horn.png"
+            ]
 
         # Randomly select an alien.
         selected_image = random.choice(alien_images)
