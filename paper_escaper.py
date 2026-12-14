@@ -153,6 +153,20 @@ class PaperEscaper:
 
         self.story_active = False
 
+    def _play_music(self, music_path):
+
+        if self.current_music == music_path:
+            return
+
+        if self.current_music is not None:
+            pygame.mixer.music.fadeout(1000)
+
+        pygame.mixer.music.load(str(music_path))
+        pygame.mixer.music.set_volume(0.5)
+        pygame.mixer.music.play(-1)
+
+        self.current_music = music_path
+
     def _create_fleet(self):
         """Create an alien fleet using the current level's formation."""
 
