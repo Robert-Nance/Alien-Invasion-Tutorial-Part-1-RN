@@ -132,6 +132,15 @@ class PaperEscaper:
             (self.screen.get_rect().centerx, 650)
         )
 
+        # Title Card
+        self.title_font = pygame.font.SysFont("Courier New", 72, bold=True)
+        self.title_image = self.title_font.render(
+            "Paper Escaper", True, (55, 50, 40)
+        )
+        self.title_rect = self.title_image.get_rect()
+        self.title_rect.centerx = self.screen.get_rect().centerx
+        self.title_rect.y = 220
+
         self.story_active = False
 
     def _create_fleet(self):
