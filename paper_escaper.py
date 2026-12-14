@@ -437,6 +437,7 @@ class PaperEscaper:
 
             # Draw the Play button if the game is inactive.
             if not self.game_active:
+                self.screen.blit(self.title_image, self.title_rect)
                 self.play_button.draw_button()
                 self.story_button.draw_button()
 
