@@ -81,6 +81,7 @@ class PaperEscaper:
 
         self.explosion_sound = self.explosion_sound_level1
 
+        # Button Sound
         button_sound_path = (
             Path(__file__).resolve().parent
             / "sounds"
@@ -91,6 +92,30 @@ class PaperEscaper:
         
         self.button_sound.set_volume(0.8)
 
+        # Background Music
+        self.main_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level123_MainMenu.wav"
+        )
+
+        self.level4_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "Level4Music.wav"
+        )
+
+        self.game_over_music = (
+            Path(__file__).resolve().parent
+            / "sounds"
+            / "GameOver.wav"
+        )
+
+        self.current_music = None
+
+        self._play_music(self.main_music)
+
+        # Settings
         self.settings = Settings()
 
         # Create the game window.
