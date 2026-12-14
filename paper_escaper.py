@@ -468,7 +468,7 @@ class PaperEscaper:
         self.screen.blit(title_image, title_rect)
 
         # Create the story text.
-        story_font = pygame.font.SysFont(None, 34)
+        story_font = pygame.font.SysFont("Courier New", 34)
 
         story_lines = [
             "Robert was tasked with making a game for his Python class.",
