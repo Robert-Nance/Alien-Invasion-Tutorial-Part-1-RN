@@ -1,0 +1,38 @@
+Music: 'Pattern_009' by Claude Patterns on #Uppbeat https://uppbeat.io/c/claude-patterns
+License code: D8J38U7WLZP748RI
+
+Music: 'Paper Scissors Glue' by El DePravo on #Uppbeat https://uppbeat.io/c/el-depravo
+License code: G7LVIXUTDG1Y12WZ
+
+Music: 'Toy Soldier' by Yeti Music on #Uppbeat https://uppbeat.io/c/yeti-music
+License code: HSUWBLLZI94VESOE
+
+'Box.png' by Robert Nance
+
+'Bullet.png' by Robert Nance
+
+'Cyclops.png' by Robert Nance
+
+'Horn.png'  by Robert Nance
+
+'Level2Bullet.png' by Robert Nance
+
+'Level2Ship.png' by Robert Nance
+
+'Level3Box.png' by Robert Nance
+
+'Level3Cyclops.png' by Robert Nance
+
+'Level3Horn.png' by Robert Nance
+
+'Level4Background.png' by Robert Nance
+
+'PaperShip.png' by Robert Nance
+
+'BulletSound.wav' by Robert Nance
+
+'ButtonSound.wav' by Robert Nance
+
+'CrumpleExplosion.wav' by Robert Nance
+
+'Level3Explosion.wav' by Robert Nance
